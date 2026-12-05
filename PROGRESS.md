@@ -1,7 +1,7 @@
 # PROGRESS — Music Analyzer
 
 ## 現在のステータス
-- **現在フェーズ**: Phase 2 完了（Google OAuth・Drive API・デモモード・ライブラリ/ジョブ UI 実装完了） → 次は Phase 3（Google Colab GPU ワーカー実装）
+- **現在フェーズ**: Phase 3 完了（Google Colab GPU ワーカー＆ユニットテスト実装完了） → 次は Phase 4（Web Audio プレイヤー＆マルチトラックミキサー実装）
 
 ---
 
@@ -25,12 +25,12 @@
 - [x] ライブラリ一覧 & ジョブ進捗モニター UI（一覧表示、ポーリング更新、曲削除、失敗ジョブ再試行）
 
 ### Phase 3: Google Colab GPU ワーカー実装
-- [ ] Drive マウント・フォルダ監視ポーリングループ実装（`colab/worker/main.py`）
-- [ ] 音声取得モジュール実装（`yt-dlp` + `cookies.txt` 対応 + アップロードファイル正規化）
-- [ ] 音源分離モジュール実装（標準: `htdemucs_6s` / 詳細: `audio-separator` 多段分離でブラス・ストリングス抽出、モデルキャッシュ対応）
-- [ ] 楽曲構造解析モジュール実装（`allin1` による BPM・セクション抽出）
-- [ ] FLAC エンコード・`metadata.json` 書き出し・アイドル時自動切断（`runtime.unassign()`）実装
-- [ ] 実行用ノートブック（`colab/music_analyzer_worker.ipynb`）作成
+- [x] Drive マウント・フォルダ監視ポーリングループ実装（`colab/worker/main.py`）
+- [x] 音声取得モジュール実装（`yt-dlp` + `cookies.txt` 対応 + アップロードファイル正規化）
+- [x] 音源分離モジュール実装（標準: `htdemucs_6s` / 詳細: `audio-separator` 多段分離でブラス・ストリングス抽出、モデルキャッシュ対応）
+- [x] 楽曲構造解析モジュール実装（`allin1` による BPM・セクション抽出）
+- [x] FLAC エンコード・`metadata.json` 書き出し・アイドル時自動切断（`runtime.unassign()`）実装
+- [x] 実行用ノートブック（`colab/music_analyzer_worker.ipynb`）作成
 
 ### Phase 4: Web Audio プレイヤー＆マルチトラックミキサー実装
 - [ ] Web Audio 同期マルチトラック再生エンジン実装（FLAC デコード、Mute / Solo / 音量制御、シーク同期）
@@ -57,3 +57,4 @@
 - 設計書 `BLUEPRINT.md` および進捗管理ファイル `PROGRESS.md` を新規作成。
 - **Phase 1 完了**: `.gitignore`、`web/` (Vite + React 19 + TS + Tailwind CSS v4)、`colab/worker/` 基本構成、`web/.env.example`、`web/src/types/index.ts` を整備し初回ビルドを確認。
 - **Phase 2 完了**: GIS 認証 (`auth.ts`)、Google Drive API v3 (`drive.ts`)、開発用デモモード (`demoDrive.ts` + 合成マルチトラック WAV 生成)、ログイン画面・ヘッダー・サイドバー・新規ジョブモーダルを実装しビルド確認。
+- **Phase 3 完了**: Colab GPU ワーカー (`config.py`, `downloader.py`, `separator.py`, `analyzer.py`, `main.py`) と `music_analyzer_worker.ipynb` を実装し、`colab/tests/test_worker.py` の全 5 テストをパス。

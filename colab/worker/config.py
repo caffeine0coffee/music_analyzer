@@ -4,6 +4,19 @@ from dataclasses import dataclass
 from pathlib import Path
 import os
 
+STEM_DEFINITIONS: dict[str, dict[str, str]] = {
+    "vocals": {"label": "Vocals", "color": "#f43f5e"},
+    "drums": {"label": "Drums", "color": "#f59e0b"},
+    "bass": {"label": "Bass", "color": "#10b981"},
+    "guitar": {"label": "Guitar", "color": "#3b82f6"},
+    "piano": {"label": "Piano", "color": "#8b5cf6"},
+    "brass": {"label": "Brass", "color": "#eab308"},
+    "strings": {"label": "Strings", "color": "#ec4899"},
+    "other": {"label": "Other", "color": "#64748b"},
+}
+
+STEM_ORDER = ["vocals", "drums", "bass", "guitar", "piano", "brass", "strings", "other"]
+
 
 @dataclass
 class WorkerConfig:
@@ -13,6 +26,7 @@ class WorkerConfig:
     auto_disconnect_minutes: int = 5
     sample_rate: int = 44100
     flac_compression_level: int = 5
+    cleanup_uploads: bool = False
 
     @property
     def jobs_dir(self) -> Path:
@@ -61,4 +75,5 @@ class WorkerConfig:
             ),
             poll_interval_seconds=int(os.environ.get("POLL_INTERVAL_SECONDS", "10")),
             auto_disconnect_minutes=int(os.environ.get("AUTO_DISCONNECT_MINUTES", "5")),
+            cleanup_uploads=os.environ.get("CLEANUP_UPLOADS", "false").lower() == "true",
         )
