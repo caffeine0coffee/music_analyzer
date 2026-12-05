@@ -1,7 +1,7 @@
 # PROGRESS — Music Analyzer
 
 ## 現在のステータス
-- **現在フェーズ**: Phase 0 完了（設計確定・ドキュメント作成完了） → 次は Phase 1（プロジェクト基盤構築）
+- **現在フェーズ**: Phase 1 完了（プロジェクト基盤構築完了） → 次は Phase 2（Google OAuth & Google Drive API 連携）
 
 ---
 
@@ -13,10 +13,10 @@
 - [x] `PROGRESS.md` 作成
 
 ### Phase 1: プロジェクト基盤構築
-- [ ] Git リポジトリ初期化・`.gitignore` 作成
-- [ ] `web/` フロントエンドプロジェクト初期化（Vite + React + TypeScript + Tailwind CSS）
-- [ ] `colab/` ワーカーディレクトリ・基本ファイル構成の作成
-- [ ] 環境変数テンプレート（`web/.env.example`）および基本型定義（`web/src/types/`）の作成
+- [x] Git リポジトリ初期化・`.gitignore` 作成
+- [x] `web/` フロントエンドプロジェクト初期化（Vite + React + TypeScript + Tailwind CSS）
+- [x] `colab/` ワーカーディレクトリ・基本ファイル構成の作成
+- [x] 環境変数テンプレート（`web/.env.example`）および基本型定義（`web/src/types/`）の作成
 
 ### Phase 2: Google OAuth & Google Drive API 連携
 - [ ] Google Identity Services (GIS) 認証モジュール実装（`VITE_ALLOWED_EMAIL` 照合・トークン管理）
@@ -55,3 +55,4 @@
 ### 2026-12-06
 - プロジェクト要件のヒアリングを完了し、全体アーキテクチャ（Cloudflare Pages + Google OAuth + Google Drive + Google Colab）を確定。
 - 設計書 `BLUEPRINT.md` および進捗管理ファイル `PROGRESS.md` を新規作成。
+- **Phase 1 完了**: `.gitignore`、`web/` (Vite + React 19 + TS + Tailwind CSS v4)、`colab/worker/` 基本構成、`web/.env.example`、`web/src/types/index.ts` を整備し初回ビルドを確認。
