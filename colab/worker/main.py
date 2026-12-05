@@ -54,6 +54,21 @@ def _generate_track_id() -> str:
     return f"trk_{ts}_{suffix}"
 
 
+def _format_exception(exc: Exception, max_chars: int = 1200) -> str:
+    """Format an exception with subprocess stderr/stdout details when available."""
+    base = str(exc)
+    if isinstance(exc, subprocess.CalledProcessError):
+        raw_detail = exc.stderr or exc.output or ""
+        if isinstance(raw_detail, bytes):
+            raw_detail = raw_detail.decode("utf-8", errors="replace")
+        detail = raw_detail.strip()
+        if detail:
+            if len(detail) > max_chars:
+                detail = "...\n" + detail[-max_chars:]
+            return f"{base}\n{detail}"
+    return base
+
+
 def update_job_status(
     job_path: Path,
     job: dict[str, Any],
@@ -76,6 +91,9 @@ def update_job_status(
         job["error"] = error
     job["updatedAt"] = _utc_now_iso()
     _write_json_atomic(job_path, job)
+    if progress_message is not None:
+        pct = job.get("progress", 0)
+        print(f"[JOB {job.get('id', job_path.stem)}] {pct}% - {progress_message}", flush=True)
     return job
 
 
@@ -211,7 +229,7 @@ def process_job(
             job,
             status="failed",
             progress_message="エラー発生",
-            error=str(exc),
+            error=_format_exception(exc),
         )
         raise
     finally:
@@ -270,7 +288,7 @@ def run_worker_loop(
                     process_job(job_path, config, runner=runner)
                     processed_count += 1
                 except Exception as exc:
-                    print(f"[ERROR] Job {job_path.name} failed: {exc}")
+                    print(f"[ERROR] Job {job_path.name} failed: {_format_exception(exc)}", flush=True)
             if once:
                 return processed_count
             continue

@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from typing import Any, Callable
 import wave
@@ -53,6 +54,14 @@ def normalize_to_wav(
     ]
     runner(cmd, check=True, capture_output=True, text=True)
     return output_wav
+
+
+def _detect_js_runtime() -> str | None:
+    """Detect an installed JavaScript runtime supported by yt-dlp."""
+    for runtime in ("deno", "node", "bun"):
+        if shutil.which(runtime):
+            return runtime
+    return None
 
 
 def _find_uploaded_file(job: dict[str, Any], config: WorkerConfig) -> Path:
@@ -113,6 +122,9 @@ def acquire_audio(
     ]
     if config.cookies_path.exists():
         cmd.extend(["--cookies", str(config.cookies_path)])
+    js_runtime = _detect_js_runtime()
+    if js_runtime:
+        cmd.extend(["--js-runtimes", js_runtime])
     cmd.append(youtube_url)
 
     runner(cmd, check=True, capture_output=True, text=True)

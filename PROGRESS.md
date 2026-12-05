@@ -62,3 +62,4 @@
 - **Phase 5 完了**: セクションバー＆編集 UI (`SectionBar.tsx`)、WAV/FLAC/カスタムミックス/ZIP 書き出し (`exporter.ts`, `ExportToolbar.tsx`)、およびフロントエンドユニットテスト (`audioUtils.test.ts`) を実装し全テスト通過。
 - **Phase 6 完了**: Space キーショートカット・モバイルヘッダー調整、Playwright E2E テスト (`web/e2e/studio.spec.ts`) と実画面スクリーンショット検証、`README.md` を作成し、Python ユニットテスト・Vite ビルド・Vitest・Playwright E2E すべてグリーンを確認。
 - **Cloudflare Wrangler 対応**: `web/wrangler.jsonc`（Workers Static Assets / SPA フォールバック設定）と `wrangler` 依存・`npm run deploy` スクリプトを追加し、`wrangler deploy --dry-run` で検証。
+- **Colab ワーカー改善**: `downloader.py` で利用可能な JS ランタイム（`deno` / `node` / `bun`）を検出して `yt-dlp --js-runtimes` を自動付与、`main.py` で `CalledProcessError` の `stderr` をログ・`job.error` に記録し、各ステップの進捗ログ出力（`flush=True`）を追加。

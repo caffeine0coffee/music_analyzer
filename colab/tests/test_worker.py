@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import wave
 
 COLAB_DIR = Path(__file__).resolve().parents[1]
@@ -231,6 +232,38 @@ class TestColabWorker(unittest.TestCase):
         updated = json.loads(job_path.read_text(encoding="utf-8"))
         self.assertEqual(updated["status"], "failed")
         self.assertIsNotNone(updated["error"])
+        self.assertIn("Simulated yt-dlp failure", updated["error"])
+
+    def test_yt_dlp_passes_detected_js_runtime(self) -> None:
+        job_path = self._write_job(
+            {
+                "id": "job_js_004",
+                "sourceType": "youtube",
+                "youtubeUrl": "https://www.youtube.com/watch?v=jstest",
+                "uploadFileId": None,
+                "title": "",
+                "preset": "standard",
+                "status": "pending",
+                "progress": 0,
+                "progressMessage": "待機中",
+                "trackId": None,
+                "error": None,
+                "createdAt": "2026-12-06T01:15:00Z",
+                "updatedAt": "2026-12-06T01:15:00Z",
+            }
+        )
+
+        runner = MockCliRunner()
+        with patch(
+            "worker.downloader.shutil.which",
+            side_effect=lambda name: "/usr/bin/node" if name == "node" else None,
+        ):
+            process_job(job_path, self.config, runner=runner)
+
+        yt_cmd = next(c for c in runner.commands if c[0] == "yt-dlp")
+        self.assertIn("--js-runtimes", yt_cmd)
+        runtime_idx = yt_cmd.index("--js-runtimes") + 1
+        self.assertEqual(yt_cmd[runtime_idx], "node")
 
     def test_polling_order_and_idle_auto_disconnect(self) -> None:
         self._write_job(
