@@ -64,6 +64,32 @@ export function StudioPlayer({
     };
   }, [engine]);
 
+  // Keyboard shortcut: Space to toggle play/pause (when not typing in an input)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== 'Space') return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (loading) return;
+      e.preventDefault();
+      if (engine.getSnapshot().isPlaying) {
+        engine.pause();
+      } else {
+        void engine.play();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [engine, loading]);
+
   // Load all stems when track changes
   useEffect(() => {
     let cancelled = false;

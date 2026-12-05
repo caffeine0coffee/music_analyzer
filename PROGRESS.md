@@ -1,7 +1,7 @@
 # PROGRESS — Music Analyzer
 
 ## 現在のステータス
-- **現在フェーズ**: Phase 5 完了（楽曲構造ジャンプ・編集 & ダウンロード機能実装完了） → 次は Phase 6（UI 仕上げ・E2E テスト・README 作成）
+- **現在フェーズ**: Phase 6 完了（全フェーズ実装・ビルド・ユニットテスト・Playwright E2E・README 整備完了）
 
 ---
 
@@ -43,10 +43,10 @@
 - [x] ダウンロード機能実装（個別 FLAC / ブラウザ内 WAV 変換 / マイナスワン等カスタムミックス書き出し / 全ステム一括 ZIP）
 
 ### Phase 6: UI 仕上げ・検証・デプロイ準備
-- [ ] ダークテーマ DAW 風 UI のブラッシュアップ & タブレット/スマホ向けレスポンシブ調整
-- [ ] エラーハンドリング（トークン期限切れ再認証、Drive 通信エラー、大容量ロード進捗表示）
-- [ ] ビルド検証・動作確認
-- [ ] `README.md` 作成（Google Cloud OAuth 設定手順、Cloudflare Pages デプロイ手順、Colab 運用・`cookies.txt` 配置手順）
+- [x] ダークテーマ DAW 風 UI のブラッシュアップ & タブレット/スマホ向けレスポンシブ調整
+- [x] エラーハンドリング（トークン期限切れ再認証、Drive 通信エラー、大容量ロード進捗表示）
+- [x] ビルド検証・動作確認
+- [x] `README.md` 作成（Google Cloud OAuth 設定手順、Cloudflare Pages デプロイ手順、Colab 運用・`cookies.txt` 配置手順）
 
 ---
 
@@ -60,3 +60,4 @@
 - **Phase 3 完了**: Colab GPU ワーカー (`config.py`, `downloader.py`, `separator.py`, `analyzer.py`, `main.py`) と `music_analyzer_worker.ipynb` を実装し、`colab/tests/test_worker.py` の全 5 テストをパス。
 - **Phase 4 完了**: Web Audio 同期再生エンジン (`audioEngine.ts` + AudioWorklet ピッチ補正)、波形レンダラー (`waveform.ts`, `WaveformCanvas.tsx`)、トランスポート＆練習コントロール (`TransportControls.tsx`)、マルチトラックミキサー (`StemMixerRow.tsx`, `StudioPlayer.tsx`) を実装しビルド確認。
 - **Phase 5 完了**: セクションバー＆編集 UI (`SectionBar.tsx`)、WAV/FLAC/カスタムミックス/ZIP 書き出し (`exporter.ts`, `ExportToolbar.tsx`)、およびフロントエンドユニットテスト (`audioUtils.test.ts`) を実装し全テスト通過。
+- **Phase 6 完了**: Space キーショートカット・モバイルヘッダー調整、Playwright E2E テスト (`web/e2e/studio.spec.ts`) と実画面スクリーンショット検証、`README.md` を作成し、Python ユニットテスト・Vite ビルド・Vitest・Playwright E2E すべてグリーンを確認。

@@ -47,10 +47,10 @@ export function Header({
         </button>
 
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-400">
             <Disc3 className="h-5 w-5" />
           </div>
-          <span className="text-sm font-bold tracking-tight text-white sm:text-base">
+          <span className="whitespace-nowrap text-sm font-bold tracking-tight text-white sm:text-base">
             Music Analyzer
           </span>
         </div>
@@ -91,10 +91,11 @@ export function Header({
           type="button"
           onClick={onOpenNewJob}
           data-testid="open-new-job-btn"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500 sm:text-sm"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500 sm:px-3 sm:text-sm"
         >
           <Plus className="h-4 w-4" />
-          <span>新規曲追加</span>
+          <span className="sm:hidden">追加</span>
+          <span className="hidden sm:inline">新規曲追加</span>
         </button>
 
         <a

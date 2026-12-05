@@ -296,7 +296,10 @@ export function Sidebar({
             className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-50 h-full w-80 max-w-[85vw] border-r border-zinc-800 shadow-2xl">
+          <aside
+            data-testid="mobile-sidebar-drawer"
+            className="relative z-50 h-full w-80 max-w-[85vw] border-r border-zinc-800 shadow-2xl"
+          >
             {content}
           </aside>
         </div>
