@@ -1,0 +1,57 @@
+# PROGRESS — Music Analyzer
+
+## 現在のステータス
+- **現在フェーズ**: Phase 0 完了（設計確定・ドキュメント作成完了） → 次は Phase 1（プロジェクト基盤構築）
+
+---
+
+## TODO リスト
+
+### Phase 0: 設計・ドキュメント整備
+- [x] 要件ヒアリング・アーキテクチャ設計確定
+- [x] `BLUEPRINT.md` 作成
+- [x] `PROGRESS.md` 作成
+
+### Phase 1: プロジェクト基盤構築
+- [ ] Git リポジトリ初期化・`.gitignore` 作成
+- [ ] `web/` フロントエンドプロジェクト初期化（Vite + React + TypeScript + Tailwind CSS）
+- [ ] `colab/` ワーカーディレクトリ・基本ファイル構成の作成
+- [ ] 環境変数テンプレート（`web/.env.example`）および基本型定義（`web/src/types/`）の作成
+
+### Phase 2: Google OAuth & Google Drive API 連携
+- [ ] Google Identity Services (GIS) 認証モジュール実装（`VITE_ALLOWED_EMAIL` 照合・トークン管理）
+- [ ] Google Drive API v3 サービス実装（`MusicAnalyzer/` フォルダ自動初期化、JSON 読み書き、ファイル検索・削除、バイナリ取得・アップロード）
+- [ ] ジョブ登録 UI（YouTube URL 入力 / ローカル音声ファイルアップロード / プリセット選択）
+- [ ] ライブラリ一覧 & ジョブ進捗モニター UI（一覧表示、ポーリング更新、曲削除、失敗ジョブ再試行）
+
+### Phase 3: Google Colab GPU ワーカー実装
+- [ ] Drive マウント・フォルダ監視ポーリングループ実装（`colab/worker/main.py`）
+- [ ] 音声取得モジュール実装（`yt-dlp` + `cookies.txt` 対応 + アップロードファイル正規化）
+- [ ] 音源分離モジュール実装（標準: `htdemucs_6s` / 詳細: `audio-separator` 多段分離でブラス・ストリングス抽出、モデルキャッシュ対応）
+- [ ] 楽曲構造解析モジュール実装（`allin1` による BPM・セクション抽出）
+- [ ] FLAC エンコード・`metadata.json` 書き出し・アイドル時自動切断（`runtime.unassign()`）実装
+- [ ] 実行用ノートブック（`colab/music_analyzer_worker.ipynb`）作成
+
+### Phase 4: Web Audio プレイヤー＆マルチトラックミキサー実装
+- [ ] Web Audio 同期マルチトラック再生エンジン実装（FLAC デコード、Mute / Solo / 音量制御、シーク同期）
+- [ ] 波形ピーク計算＆Canvas 波形コンポーネント実装（クリックシーク、再生ヘッド描画）
+- [ ] 耳コピ・練習機能実装（A-B 区間リピート、再生速度変更 0.5x–1.5x、キー/ピッチ変更 ±6 半音）
+
+### Phase 5: 楽曲構造ジャンプ・編集 & ダウンロード機能実装
+- [ ] セクションバー UI 実装（Intro / Verse / Chorus 等の色分け表示、クリックジャンプ、ワンクリック A-B ループ）
+- [ ] セクション手動編集モード実装（追加・削除・ラベル変更・開始/終了微調整 → Drive の `metadata.json` へ保存）
+- [ ] ダウンロード機能実装（個別 FLAC / ブラウザ内 WAV 変換 / マイナスワン等カスタムミックス書き出し / 全ステム一括 ZIP）
+
+### Phase 6: UI 仕上げ・検証・デプロイ準備
+- [ ] ダークテーマ DAW 風 UI のブラッシュアップ & タブレット/スマホ向けレスポンシブ調整
+- [ ] エラーハンドリング（トークン期限切れ再認証、Drive 通信エラー、大容量ロード進捗表示）
+- [ ] ビルド検証・動作確認
+- [ ] `README.md` 作成（Google Cloud OAuth 設定手順、Cloudflare Pages デプロイ手順、Colab 運用・`cookies.txt` 配置手順）
+
+---
+
+## 作業ログ
+
+### 2026-12-06
+- プロジェクト要件のヒアリングを完了し、全体アーキテクチャ（Cloudflare Pages + Google OAuth + Google Drive + Google Colab）を確定。
+- 設計書 `BLUEPRINT.md` および進捗管理ファイル `PROGRESS.md` を新規作成。
