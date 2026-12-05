@@ -249,7 +249,7 @@ music_analyzer/
 ## 8. デプロイ・運用フロー
 
 1. **Google Cloud 設定**: プロジェクト作成 → Google Drive API 有効化 → OAuth 同意画面（テストモード・自分のメールのみ登録）→ Web アプリ用 OAuth クライアント ID 発行（承認済み JavaScript 生成元に `http://localhost:5173` と Cloudflare Pages の URL を登録）。
-2. **Cloudflare Pages デプロイ**: GitHub リポジトリ連携（ルート `web/`、ビルドコマンド `npm run build`、出力 `dist`）、環境変数 `VITE_GOOGLE_CLIENT_ID`, `VITE_ALLOWED_EMAIL` を設定。
+2. **Cloudflare デプロイ（Workers Static Assets / Wrangler）**: `web/wrangler.jsonc` を用いて GitHub リポジトリ連携（ルート `web`、ビルドコマンド `npm run build`、デプロイコマンド `npx wrangler deploy`）またはローカルから `npm run deploy` でデプロイ。ビルド環境変数に `VITE_GOOGLE_CLIENT_ID`, `VITE_ALLOWED_EMAIL`, `VITE_DEMO_MODE=false` を設定。
 3. **日常利用**:
    - Web アプリから YouTube URL またはローカル音声でジョブを登録。
    - 処理したいタイミングで Colab ノートブックを開いて「すべて実行」。

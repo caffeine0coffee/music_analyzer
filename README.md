@@ -74,18 +74,30 @@ npm run dev
      - `https://<your-project>.pages.dev`（Cloudflare Pages 本番 URL）
 5. 発行されたクライアント ID を控えておきます。
 
-### 2. Cloudflare Pages へのデプロイ
+### 2. Cloudflare へのデプロイ（Workers Static Assets / Wrangler）
 
-1. Cloudflare Dashboard → **Workers & Pages → Pages** から本リポジトリを連携します。
-2. ビルド設定を入力します:
+`web/wrangler.jsonc` に静的アセット SPA 配信設定を同梱しています。
+
+#### 方法 A: Cloudflare Dashboard から Git 連携（おすすめ）
+1. Cloudflare Dashboard → **Workers & Pages → アプリケーションを作成する → Git リポジトリからインポート** で本リポジトリを選択します。
+2. ビルド・デプロイ設定を入力します:
    - **Root directory**: `web`
    - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-3. **Environment variables**（Production / Preview）を設定します:
+   - **Deploy command**: `npx wrangler deploy`
+3. **ビルド用の環境変数（Build variables）** を設定します:
    - `VITE_GOOGLE_CLIENT_ID`: 手順 1 で取得した OAuth クライアント ID
    - `VITE_ALLOWED_EMAIL`: 許可するオーナーの Google メールアドレス
    - `VITE_COLAB_NOTEBOOK_URL`: 自分の Google Colab ノートブック URL（任意）
    - `VITE_DEMO_MODE`: `false`
+4. デプロイ後に発行された URL（`https://music-analyzer.<subdomain>.workers.dev` またはカスタムドメイン）を、手順 1 の Google Cloud OAuth クライアント「承認済みの JavaScript 生成元」に追加して保存します。
+
+#### 方法 B: ローカルから Wrangler CLI で直接デプロイ
+```bash
+cd web
+npx wrangler login
+npm run deploy
+```
+※ローカルからデプロイする場合は、`web/.env.production`（または `.env.local`）に `VITE_GOOGLE_CLIENT_ID` / `VITE_ALLOWED_EMAIL` / `VITE_DEMO_MODE=false` を設定してから実行してください。
 
 ### 3. Google Colab GPU ワーカーの運用
 

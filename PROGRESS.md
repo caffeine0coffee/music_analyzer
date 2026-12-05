@@ -61,3 +61,4 @@
 - **Phase 4 完了**: Web Audio 同期再生エンジン (`audioEngine.ts` + AudioWorklet ピッチ補正)、波形レンダラー (`waveform.ts`, `WaveformCanvas.tsx`)、トランスポート＆練習コントロール (`TransportControls.tsx`)、マルチトラックミキサー (`StemMixerRow.tsx`, `StudioPlayer.tsx`) を実装しビルド確認。
 - **Phase 5 完了**: セクションバー＆編集 UI (`SectionBar.tsx`)、WAV/FLAC/カスタムミックス/ZIP 書き出し (`exporter.ts`, `ExportToolbar.tsx`)、およびフロントエンドユニットテスト (`audioUtils.test.ts`) を実装し全テスト通過。
 - **Phase 6 完了**: Space キーショートカット・モバイルヘッダー調整、Playwright E2E テスト (`web/e2e/studio.spec.ts`) と実画面スクリーンショット検証、`README.md` を作成し、Python ユニットテスト・Vite ビルド・Vitest・Playwright E2E すべてグリーンを確認。
+- **Cloudflare Wrangler 対応**: `web/wrangler.jsonc`（Workers Static Assets / SPA フォールバック設定）と `wrangler` 依存・`npm run deploy` スクリプトを追加し、`wrangler deploy --dry-run` で検証。
