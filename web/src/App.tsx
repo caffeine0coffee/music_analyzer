@@ -12,11 +12,14 @@ import { DemoStorageService } from './services/demoDrive';
 import { DriveStorageService } from './services/drive';
 import { AuthExpiredError, type CreateJobInput, type StorageService } from './services/storage';
 import type { AuthSession, Job, TrackMetadata } from './types';
+import { ExportToolbar } from './components/ExportToolbar';
 import { Header } from './components/Header';
 import { LoginScreen } from './components/LoginScreen';
 import { NewJobModal } from './components/NewJobModal';
+import { SectionBar } from './components/SectionBar';
 import { Sidebar } from './components/Sidebar';
 import { StudioPlayer } from './components/StudioPlayer';
+import { exportStemAsWav, exportStemRawFlac } from './utils/exporter';
 
 export default function App() {
   const [session, setSession] = useState<AuthSession | null>(() => {
@@ -241,6 +244,52 @@ export default function App() {
                 setTracks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)))
               }
               onError={handleStorageError}
+              renderHeaderActions={({ engine, mixStates, ready }) => (
+                <ExportToolbar
+                  engine={engine}
+                  mixStates={mixStates}
+                  track={selectedTrack}
+                  disabled={!ready}
+                  onError={handleStorageError}
+                />
+              )}
+              renderSectionBar={({ duration, currentTime, onSeek, onSetLoop }) => (
+                <SectionBar
+                  sections={selectedTrack.sections}
+                  duration={duration}
+                  currentTime={currentTime}
+                  onSeek={onSeek}
+                  onSetLoop={onSetLoop}
+                  onSaveSections={async (sections) => {
+                    try {
+                      const updated = await storage.saveTrackMetadata({
+                        ...selectedTrack,
+                        sections,
+                      });
+                      setTracks((prev) =>
+                        prev.map((t) => (t.id === updated.id ? updated : t)),
+                      );
+                    } catch (err) {
+                      handleStorageError(err);
+                      throw err;
+                    }
+                  }}
+                />
+              )}
+              onDownloadStemWav={(engine, stemName) => {
+                try {
+                  exportStemAsWav(engine, selectedTrack.title, stemName);
+                } catch (err) {
+                  handleStorageError(err);
+                }
+              }}
+              onDownloadStemFlac={(engine, stemName, fileName) => {
+                try {
+                  exportStemRawFlac(engine, selectedTrack.title, stemName, fileName);
+                } catch (err) {
+                  handleStorageError(err);
+                }
+              }}
             />
           ) : (
             <div className="flex h-full flex-col items-center justify-center text-center text-zinc-500">

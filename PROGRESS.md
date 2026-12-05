@@ -1,7 +1,7 @@
 # PROGRESS — Music Analyzer
 
 ## 現在のステータス
-- **現在フェーズ**: Phase 4 完了（Web Audio マルチトラックプレイヤー＆ミキサー実装完了） → 次は Phase 5（楽曲構造ジャンプ・編集 & ダウンロード機能実装）
+- **現在フェーズ**: Phase 5 完了（楽曲構造ジャンプ・編集 & ダウンロード機能実装完了） → 次は Phase 6（UI 仕上げ・E2E テスト・README 作成）
 
 ---
 
@@ -38,9 +38,9 @@
 - [x] 耳コピ・練習機能実装（A-B 区間リピート、再生速度変更 0.5x–1.5x、キー/ピッチ変更 ±6 半音）
 
 ### Phase 5: 楽曲構造ジャンプ・編集 & ダウンロード機能実装
-- [ ] セクションバー UI 実装（Intro / Verse / Chorus 等の色分け表示、クリックジャンプ、ワンクリック A-B ループ）
-- [ ] セクション手動編集モード実装（追加・削除・ラベル変更・開始/終了微調整 → Drive の `metadata.json` へ保存）
-- [ ] ダウンロード機能実装（個別 FLAC / ブラウザ内 WAV 変換 / マイナスワン等カスタムミックス書き出し / 全ステム一括 ZIP）
+- [x] セクションバー UI 実装（Intro / Verse / Chorus 等の色分け表示、クリックジャンプ、ワンクリック A-B ループ）
+- [x] セクション手動編集モード実装（追加・削除・ラベル変更・開始/終了微調整 → Drive の `metadata.json` へ保存）
+- [x] ダウンロード機能実装（個別 FLAC / ブラウザ内 WAV 変換 / マイナスワン等カスタムミックス書き出し / 全ステム一括 ZIP）
 
 ### Phase 6: UI 仕上げ・検証・デプロイ準備
 - [ ] ダークテーマ DAW 風 UI のブラッシュアップ & タブレット/スマホ向けレスポンシブ調整
@@ -59,3 +59,4 @@
 - **Phase 2 完了**: GIS 認証 (`auth.ts`)、Google Drive API v3 (`drive.ts`)、開発用デモモード (`demoDrive.ts` + 合成マルチトラック WAV 生成)、ログイン画面・ヘッダー・サイドバー・新規ジョブモーダルを実装しビルド確認。
 - **Phase 3 完了**: Colab GPU ワーカー (`config.py`, `downloader.py`, `separator.py`, `analyzer.py`, `main.py`) と `music_analyzer_worker.ipynb` を実装し、`colab/tests/test_worker.py` の全 5 テストをパス。
 - **Phase 4 完了**: Web Audio 同期再生エンジン (`audioEngine.ts` + AudioWorklet ピッチ補正)、波形レンダラー (`waveform.ts`, `WaveformCanvas.tsx`)、トランスポート＆練習コントロール (`TransportControls.tsx`)、マルチトラックミキサー (`StemMixerRow.tsx`, `StudioPlayer.tsx`) を実装しビルド確認。
+- **Phase 5 完了**: セクションバー＆編集 UI (`SectionBar.tsx`)、WAV/FLAC/カスタムミックス/ZIP 書き出し (`exporter.ts`, `ExportToolbar.tsx`)、およびフロントエンドユニットテスト (`audioUtils.test.ts`) を実装し全テスト通過。
