@@ -1,7 +1,7 @@
 # PROGRESS — Music Analyzer
 
 ## 現在のステータス
-- **現在フェーズ**: Phase 1 完了（プロジェクト基盤構築完了） → 次は Phase 2（Google OAuth & Google Drive API 連携）
+- **現在フェーズ**: Phase 2 完了（Google OAuth・Drive API・デモモード・ライブラリ/ジョブ UI 実装完了） → 次は Phase 3（Google Colab GPU ワーカー実装）
 
 ---
 
@@ -19,10 +19,10 @@
 - [x] 環境変数テンプレート（`web/.env.example`）および基本型定義（`web/src/types/`）の作成
 
 ### Phase 2: Google OAuth & Google Drive API 連携
-- [ ] Google Identity Services (GIS) 認証モジュール実装（`VITE_ALLOWED_EMAIL` 照合・トークン管理）
-- [ ] Google Drive API v3 サービス実装（`MusicAnalyzer/` フォルダ自動初期化、JSON 読み書き、ファイル検索・削除、バイナリ取得・アップロード）
-- [ ] ジョブ登録 UI（YouTube URL 入力 / ローカル音声ファイルアップロード / プリセット選択）
-- [ ] ライブラリ一覧 & ジョブ進捗モニター UI（一覧表示、ポーリング更新、曲削除、失敗ジョブ再試行）
+- [x] Google Identity Services (GIS) 認証モジュール実装（`VITE_ALLOWED_EMAIL` 照合・トークン管理）
+- [x] Google Drive API v3 サービス実装（`MusicAnalyzer/` フォルダ自動初期化、JSON 読み書き、ファイル検索・削除、バイナリ取得・アップロード）
+- [x] ジョブ登録 UI（YouTube URL 入力 / ローカル音声ファイルアップロード / プリセット選択）
+- [x] ライブラリ一覧 & ジョブ進捗モニター UI（一覧表示、ポーリング更新、曲削除、失敗ジョブ再試行）
 
 ### Phase 3: Google Colab GPU ワーカー実装
 - [ ] Drive マウント・フォルダ監視ポーリングループ実装（`colab/worker/main.py`）
@@ -56,3 +56,4 @@
 - プロジェクト要件のヒアリングを完了し、全体アーキテクチャ（Cloudflare Pages + Google OAuth + Google Drive + Google Colab）を確定。
 - 設計書 `BLUEPRINT.md` および進捗管理ファイル `PROGRESS.md` を新規作成。
 - **Phase 1 完了**: `.gitignore`、`web/` (Vite + React 19 + TS + Tailwind CSS v4)、`colab/worker/` 基本構成、`web/.env.example`、`web/src/types/index.ts` を整備し初回ビルドを確認。
+- **Phase 2 完了**: GIS 認証 (`auth.ts`)、Google Drive API v3 (`drive.ts`)、開発用デモモード (`demoDrive.ts` + 合成マルチトラック WAV 生成)、ログイン画面・ヘッダー・サイドバー・新規ジョブモーダルを実装しビルド確認。
