@@ -16,6 +16,7 @@ import { Header } from './components/Header';
 import { LoginScreen } from './components/LoginScreen';
 import { NewJobModal } from './components/NewJobModal';
 import { Sidebar } from './components/Sidebar';
+import { StudioPlayer } from './components/StudioPlayer';
 
 export default function App() {
   const [session, setSession] = useState<AuthSession | null>(() => {
@@ -232,16 +233,15 @@ export default function App() {
         />
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6">
-          {selectedTrack ? (
-            <div className="mx-auto max-w-5xl space-y-4">
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-6">
-                <h2 className="text-xl font-bold text-white">{selectedTrack.title}</h2>
-                <p className="mt-1 text-sm text-zinc-400">
-                  {selectedTrack.artist} • {Math.round(selectedTrack.bpm)} BPM •{' '}
-                  {selectedTrack.stems.length} stems
-                </p>
-              </div>
-            </div>
+          {selectedTrack && storage ? (
+            <StudioPlayer
+              track={selectedTrack}
+              storage={storage}
+              onTrackUpdated={(updated) =>
+                setTracks((prev) => prev.map((t) => (t.id === updated.id ? updated : t)))
+              }
+              onError={handleStorageError}
+            />
           ) : (
             <div className="flex h-full flex-col items-center justify-center text-center text-zinc-500">
               <Disc3 className="h-12 w-12 text-zinc-700" />

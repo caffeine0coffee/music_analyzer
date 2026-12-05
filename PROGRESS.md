@@ -1,7 +1,7 @@
 # PROGRESS — Music Analyzer
 
 ## 現在のステータス
-- **現在フェーズ**: Phase 3 完了（Google Colab GPU ワーカー＆ユニットテスト実装完了） → 次は Phase 4（Web Audio プレイヤー＆マルチトラックミキサー実装）
+- **現在フェーズ**: Phase 4 完了（Web Audio マルチトラックプレイヤー＆ミキサー実装完了） → 次は Phase 5（楽曲構造ジャンプ・編集 & ダウンロード機能実装）
 
 ---
 
@@ -33,9 +33,9 @@
 - [x] 実行用ノートブック（`colab/music_analyzer_worker.ipynb`）作成
 
 ### Phase 4: Web Audio プレイヤー＆マルチトラックミキサー実装
-- [ ] Web Audio 同期マルチトラック再生エンジン実装（FLAC デコード、Mute / Solo / 音量制御、シーク同期）
-- [ ] 波形ピーク計算＆Canvas 波形コンポーネント実装（クリックシーク、再生ヘッド描画）
-- [ ] 耳コピ・練習機能実装（A-B 区間リピート、再生速度変更 0.5x–1.5x、キー/ピッチ変更 ±6 半音）
+- [x] Web Audio 同期マルチトラック再生エンジン実装（FLAC デコード、Mute / Solo / 音量制御、シーク同期）
+- [x] 波形ピーク計算＆Canvas 波形コンポーネント実装（クリックシーク、再生ヘッド描画）
+- [x] 耳コピ・練習機能実装（A-B 区間リピート、再生速度変更 0.5x–1.5x、キー/ピッチ変更 ±6 半音）
 
 ### Phase 5: 楽曲構造ジャンプ・編集 & ダウンロード機能実装
 - [ ] セクションバー UI 実装（Intro / Verse / Chorus 等の色分け表示、クリックジャンプ、ワンクリック A-B ループ）
@@ -58,3 +58,4 @@
 - **Phase 1 完了**: `.gitignore`、`web/` (Vite + React 19 + TS + Tailwind CSS v4)、`colab/worker/` 基本構成、`web/.env.example`、`web/src/types/index.ts` を整備し初回ビルドを確認。
 - **Phase 2 完了**: GIS 認証 (`auth.ts`)、Google Drive API v3 (`drive.ts`)、開発用デモモード (`demoDrive.ts` + 合成マルチトラック WAV 生成)、ログイン画面・ヘッダー・サイドバー・新規ジョブモーダルを実装しビルド確認。
 - **Phase 3 完了**: Colab GPU ワーカー (`config.py`, `downloader.py`, `separator.py`, `analyzer.py`, `main.py`) と `music_analyzer_worker.ipynb` を実装し、`colab/tests/test_worker.py` の全 5 テストをパス。
+- **Phase 4 完了**: Web Audio 同期再生エンジン (`audioEngine.ts` + AudioWorklet ピッチ補正)、波形レンダラー (`waveform.ts`, `WaveformCanvas.tsx`)、トランスポート＆練習コントロール (`TransportControls.tsx`)、マルチトラックミキサー (`StemMixerRow.tsx`, `StudioPlayer.tsx`) を実装しビルド確認。
